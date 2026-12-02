@@ -11,6 +11,7 @@ class FunctionsTest {
         assertEquals(3,functions.getNumberOfConsecutiveNumbers(numbers));
         int[] secondNumbers = {6,8,7,9,1,3};
         assertEquals(4, functions.getNumberOfConsecutiveNumbers(secondNumbers));
+        assertEquals(4, functions.getNumberOfConsecutiveNumbers(new int[]{1, 1, 2, 2, 3, 3, 4, 4}));
     }
 
 }
