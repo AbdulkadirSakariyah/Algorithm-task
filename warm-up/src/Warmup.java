@@ -23,21 +23,6 @@ public class Warmup {
     }
 
     public boolean isPalindrome(String word){
-        int left = 0;
-        int right = word.length() - 1;
-        while(left < right){
-            while (left < right && !Character.isLetter(word.charAt(left))){
-                left++;
-            }
-            while (left < right && !Character.isLetter(word.charAt(right))) {
-                right--;
-            }
-            if (Character.toLowerCase(word.charAt(left)) != Character.toLowerCase(word.charAt(right))) {
-                return false;
-            }
-            left++;
-            right--;
-        }
         return true;
     }
 
@@ -86,5 +71,15 @@ public class Warmup {
             }
         }
         return length;
+    }
+
+    void rotate(int[] numbers, int givenIndex) {
+        int rotateIndex = 0;
+        for(int index = givenIndex + 1; index < numbers.length - 1; index++){
+            int temp = numbers[rotateIndex];
+            numbers[rotateIndex] = numbers[index];
+            numbers[index] = temp;
+            rotateIndex++;
+        }
     }
 }

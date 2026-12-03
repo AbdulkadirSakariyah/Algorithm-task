@@ -41,5 +41,11 @@ public class WarmupTest {
         assertEquals(5, warmup.removeDuplicates(new int[]{1, 2, 2, 3, 3, 4, 5}));
         assertEquals(2, warmup.removeDuplicates(new int[]{1, 1, 1, 2, 2, 2, 2}));
     }
+    @Test
+    public void rotateTheArrayFromTheGivenIndex(){
+        int[] numbers = {1, 2, 3, 4, 5, 6, 7};
+        warmup.rotate(numbers, 3);
+        assertArrayEquals(new int[]{5, 6, 7, 1, 2, 3, 4}, numbers);
+    }
 
 }
