@@ -22,9 +22,24 @@ public class Warmup {
         return secondLargest;
     }
 
-//    public boolean isPalindrome(String word){
-//        word.equalsIgnoreCase()
-//    }
+    public boolean isPalindrome(String word){
+        int left = 0;
+        int right = word.length() - 1;
+        while(left < right){
+            while (left < right && !Character.isLetter(word.charAt(left))){
+                left++;
+            }
+            while (left < right && !Character.isLetter(word.charAt(right))) {
+                right--;
+            }
+            if (Character.toLowerCase(word.charAt(left)) != Character.toLowerCase(word.charAt(right))) {
+                return false;
+            }
+            left++;
+            right--;
+        }
+        return true;
+    }
 
 
     public boolean isAnagram(String firstWord, String secondWord) {
@@ -55,17 +70,18 @@ public class Warmup {
     }
     // O(n) -> Linear time
     public int removeDuplicates(int[] numbers) {
+        if (numbers.length == 0)return 0;
         int duplicateCount = 0;
         int length = 0;
         for (int index = 0; index < numbers.length; index++) {
             duplicateCount = 1;
             for (int secondIndex = index + 1; secondIndex < numbers.length; secondIndex++) {
                 if(numbers[index] == numbers[secondIndex]){
-                    duplicateCount++;
+                    duplicateCount = 2;
                     break;
                 }
             }
-            if(duplicateCount > 1 ){
+            if(duplicateCount == 2){
                 length++;
             }
         }

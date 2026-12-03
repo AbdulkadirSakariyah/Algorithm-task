@@ -15,12 +15,12 @@ public class WarmupTest {
         assertEquals(-1, warmup.getSecondLargest(new int[] {5,5,5}));
         assertEquals(1, warmup.getSecondLargest(new int[] {1,2}));
     }
-//    @Test
-//    public void testToCheckIfTheGivenStringIsAPalindrome(){
-//        assertTrue(warmup.isPalindrome("A man, a plan, a canal : Panama"));
-//        assertFalse(warmup.isPalindrome("race a car"));
-//        assertTrue(warmup.isPalindrome(""));
-//    }
+    @Test
+    public void testToCheckIfTheGivenStringIsAPalindrome(){
+        assertTrue(warmup.isPalindrome("A man, a plan, a canal : Panama"));
+        assertFalse(warmup.isPalindrome("race a car"));
+        assertTrue(warmup.isPalindrome(""));
+    }
     @Test
     public void testThatTheWordsAreAnagramsOrNot(){
         assertTrue(warmup.isAnagram("listen", "silent"));
@@ -41,4 +41,5 @@ public class WarmupTest {
         assertEquals(5, warmup.removeDuplicates(new int[]{1, 2, 2, 3, 3, 4, 5}));
         assertEquals(2, warmup.removeDuplicates(new int[]{1, 1, 1, 2, 2, 2, 2}));
     }
+
 }
