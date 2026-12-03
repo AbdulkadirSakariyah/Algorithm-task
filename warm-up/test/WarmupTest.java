@@ -35,4 +35,10 @@ public class WarmupTest {
         assertArrayEquals(new int[]{-1, -1}, warmup.twoSum(new int[]{1, 2}, 10));
     }
 
+    @Test
+    public void testWhenDuplicatesRemovedFromGivenSortedArray_NewArrayLength(){
+        assertEquals(4, warmup.removeDuplicates(new int[]{1, 1, 2, 3, 3, 3, 4}));
+        assertEquals(5, warmup.removeDuplicates(new int[]{1, 2, 2, 3, 3, 4, 5}));
+        assertEquals(2, warmup.removeDuplicates(new int[]{1, 1, 1, 2, 2, 2, 2}));
+    }
 }

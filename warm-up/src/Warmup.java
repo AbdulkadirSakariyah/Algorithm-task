@@ -53,4 +53,22 @@ public class Warmup {
         }
         return new int[]{firstIndex,index2};
     }
+    // O(n) -> Linear time
+    public int removeDuplicates(int[] numbers) {
+        int duplicateCount = 0;
+        int length = 0;
+        for (int index = 0; index < numbers.length; index++) {
+            duplicateCount = 1;
+            for (int secondIndex = index + 1; secondIndex < numbers.length; secondIndex++) {
+                if(numbers[index] == numbers[secondIndex]){
+                    duplicateCount++;
+                    break;
+                }
+            }
+            if(duplicateCount > 1 ){
+                length++;
+            }
+        }
+        return length;
+    }
 }
