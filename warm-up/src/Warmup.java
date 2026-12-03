@@ -6,8 +6,8 @@ import java.util.List;
 public class Warmup {
 
     public int getSecondLargest(int [] numbers){
-        int largest = 0;
-        int secondLargest = 0;
+        int largest = -1;
+        int secondLargest = -1;
 
         for(int number : numbers){
             if(number > largest){
@@ -37,5 +37,20 @@ public class Warmup {
             }
         }
         return count == firstWord.length();
+    }
+
+    public int[] twoSum(int[] numbers, int target) {
+        int firstIndex = -1;
+        int index2 = -1;
+        for (int index = 0; index < numbers.length; index++) {
+            for (int secondIndex = index + 1; secondIndex < numbers.length; secondIndex++) {
+                if(numbers[index] + numbers[secondIndex] == target) {
+                    firstIndex = index;
+                    index2 = secondIndex;
+                    break;
+                }
+            }
+        }
+        return new int[]{firstIndex,index2};
     }
 }

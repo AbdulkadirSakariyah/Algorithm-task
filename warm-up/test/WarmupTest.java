@@ -12,6 +12,8 @@ public class WarmupTest {
     public void testToGetThe_SecondLargestInTheArray(){
         int[] numbers = {4,9,2,9,7};
         assertEquals(7, warmup.getSecondLargest(numbers));
+        assertEquals(-1, warmup.getSecondLargest(new int[] {5,5,5}));
+        assertEquals(1, warmup.getSecondLargest(new int[] {1,2}));
     }
 //    @Test
 //    public void testToCheckIfTheGivenStringIsAPalindrome(){
@@ -25,4 +27,12 @@ public class WarmupTest {
         assertFalse(warmup.isAnagram("rat", "car"));
         assertFalse(warmup.isAnagram("aab", "abb"));
     }
+
+    @Test
+    public void testThatTwoNumbersSumTOANumber(){
+        assertArrayEquals(new int[]{0, 1}, warmup.twoSum(new int[]{2, 7, 11, 15}, 9));
+        assertArrayEquals(new int[]{1, 2}, warmup.twoSum(new int[]{3, 2, 4}, 6));
+        assertArrayEquals(new int[]{-1, -1}, warmup.twoSum(new int[]{1, 2}, 10));
+    }
+
 }
