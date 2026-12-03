@@ -60,5 +60,23 @@ public class WarmupTest {
     public void testForTheNumberOfShiftsHappensInTheSortingOfArray(){
         assertEquals(9, warmup.insertionSort(new int[]{5, 2, 4, 6, 1, 3}));
     }
+    @Test
+    public void testToGetTheLongestCommonPrefixInStrings(){
+        assertEquals("fl", warmup.commonPrefix(new String[]{"flower", "flow", "flight"}));
+        assertEquals("", warmup.commonPrefix(new String[]{"dog", "racecar", "car"}));
+        assertEquals("alone", warmup.commonPrefix(new String[]{"alone"}));
+    }
+    @Test
+    public void testToMergeTwoSortedArrays_AndRemainsSorted(){
+        assertEquals(new int[]{1, 2, 3, 4, 5, 6, 8}, warmup.merge(new int[]{1, 3, 5}, new int[]{2, 4, 6, 8}));
+        assertEquals(new int[]{1}, warmup.merge(new int[]{1}, new int[]{}));
+        assertEquals(new int[]{1,1,1}, warmup.merge(new int[]{1, 1}, new int[]{1}));
+    }
+    @Test
+    public void testThatAllZerosAreMoved(){
+        assertArrayEquals(new int[]{1, 3, 12, 0, 0},warmup.moveZeros(new int[]{0, 1, 0, 3, 12}));
+        assertArrayEquals(new int[]{0, 0},warmup.moveZeros(new int[]{0, 0}));
+        assertArrayEquals(new int[]{5},warmup.moveZeros(new int[]{5}));
+    }
 
 }

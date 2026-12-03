@@ -97,4 +97,46 @@ public class Warmup {
     public int insertionSort(int[] numbers) {
         return 0;
     }
+
+    public String commonPrefix(String[] strings) {
+        String store = "";
+        String word = strings[0];
+        for (int index = 0; index < word.length(); index++) {
+            char compare = word.charAt(index);
+            int commonTracker = 0;
+            for(int secondIndex = 1; secondIndex < strings.length; secondIndex++){
+                if(compare == strings[secondIndex].charAt(index)){
+                    commonTracker++;
+                }
+            }
+            if(commonTracker == strings.length - 1){
+                store += compare;
+            }
+            else if(commonTracker != strings.length - 1){
+                return store;
+            }
+
+        }
+        return store;
+    }
+
+    public int[] merge(int[] firstArray, int[] secondArray) {
+        int[] newArray = new int[firstArray.length + secondArray.length];
+        for(int index = 0; index < newArray.length; index++){
+        }
+        return null;
+    }
+
+    public int[] moveZeros(int[] array) {
+        for(int index = 0; index < array.length; index++){
+            for(int secondIndex = index + 1; secondIndex < array.length; secondIndex++){
+                if(array[index] == 0 || array[secondIndex] == 0){
+                    int temp = array[index];
+                    array[index] = array[secondIndex];
+                    array[secondIndex] = temp;
+                }
+            }
+        }
+        return array;
+    }
 }
