@@ -46,6 +46,19 @@ public class WarmupTest {
         int[] numbers = {1, 2, 3, 4, 5, 6, 7};
         warmup.rotate(numbers, 3);
         assertArrayEquals(new int[]{5, 6, 7, 1, 2, 3, 4}, numbers);
+        warmup.rotate(numbers, 10);
+        assertArrayEquals(new int[]{5, 6, 7, 1, 2, 3, 4}, numbers);
+    }
+    @Test
+    public void searchForTargetInAnArrayAndReturnItsIndex(){
+        assertEquals(2, warmup.searchInsert(new int[]{1, 3, 5, 6}, 5));
+        assertEquals(1, warmup.searchInsert(new int[]{1, 3, 5, 6}, 2));
+        assertEquals(4, warmup.searchInsert(new int[]{1, 3, 5, 6}, 7));
+        assertEquals(0, warmup.searchInsert(new int[]{1, 3, 5, 6}, 0));
+    }
+    @Test
+    public void testForTheNumberOfShiftsHappensInTheSortingOfArray(){
+        assertEquals(9, warmup.insertionSort(new int[]{5, 2, 4, 6, 1, 3}));
     }
 
 }

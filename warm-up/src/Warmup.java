@@ -1,7 +1,4 @@
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
+import java.util.*;
 
 public class Warmup {
 
@@ -23,7 +20,7 @@ public class Warmup {
     }
 
     public boolean isPalindrome(String word){
-        return true;
+        return false;
     }
 
 
@@ -56,30 +53,48 @@ public class Warmup {
     // O(n) -> Linear time
     public int removeDuplicates(int[] numbers) {
         if (numbers.length == 0)return 0;
-        int duplicateCount = 0;
-        int length = 0;
+        StringBuilder store = new StringBuilder();
         for (int index = 0; index < numbers.length; index++) {
-            duplicateCount = 1;
-            for (int secondIndex = index + 1; secondIndex < numbers.length; secondIndex++) {
-                if(numbers[index] == numbers[secondIndex]){
-                    duplicateCount = 2;
-                    break;
-                }
-            }
-            if(duplicateCount == 2){
-                length++;
+            String number = String.valueOf(numbers[index]);
+            if(!store.toString().contains(number)){
+               store.append(number);
             }
         }
-        return length;
+        return store.length();
     }
 
     void rotate(int[] numbers, int givenIndex) {
+        if(givenIndex > numbers.length)return;
         int rotateIndex = 0;
-        for(int index = givenIndex + 1; index < numbers.length - 1; index++){
-            int temp = numbers[rotateIndex];
-            numbers[rotateIndex] = numbers[index];
-            numbers[index] = temp;
-            rotateIndex++;
+        do {
+            for (int index = givenIndex + 1; index < numbers.length; index++) {
+                int temp = numbers[index];
+                numbers[index] = numbers[rotateIndex];
+                numbers[rotateIndex] = temp;
+                rotateIndex++;
+            }
+        } while (rotateIndex != numbers.length - 1);
+    }
+
+
+    public int searchInsert(int[] numbers, int target) {
+        boolean isAbsent = true;
+        for(int index = 0; index < numbers.length; index++){
+            if(numbers[index] == target){
+                return index;
+            }
+
+            if(numbers[index] > target){
+                return index;
+            }
         }
+        if(isAbsent){
+            return numbers.length;
+        }
+        return -1;
+    }
+
+    public int insertionSort(int[] numbers) {
+        return 0;
     }
 }
