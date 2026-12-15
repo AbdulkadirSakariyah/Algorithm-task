@@ -20,7 +20,21 @@ public class Warmup {
     }
 
     public boolean isPalindrome(String word){
-        return false;
+        String newString = "";
+        word = word.toLowerCase();
+        for(int index = 0; index < word.length(); index++){
+            if(Character.isLetter(word.charAt(index))){
+                newString += word.charAt(index);
+            }
+        }
+        int left = 0;
+        int right = newString.length() - 1;
+        while (left < right){
+            if(newString.charAt(left) != newString.charAt(right))return false;
+            left++;
+            right--;
+        }
+        return true;
     }
 
 
@@ -130,7 +144,7 @@ public class Warmup {
     public int[] moveZeros(int[] array) {
         for(int index = 0; index < array.length; index++){
             for(int secondIndex = index + 1; secondIndex < array.length; secondIndex++){
-                if(array[index] == 0 || array[secondIndex] == 0){
+                if(array[index] == 0){
                     int temp = array[index];
                     array[index] = array[secondIndex];
                     array[secondIndex] = temp;
